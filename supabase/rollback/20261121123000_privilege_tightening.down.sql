@@ -1,0 +1,1 @@
+-- intentionally empty: restoring broader privileges would weaken security.

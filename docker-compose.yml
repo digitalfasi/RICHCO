@@ -1,0 +1,17 @@
+# Local Supabase runs separately via `npm run db:start` (official Supabase CLI stack).
+# This file runs only the Next.js app container. Pages are prerendered at build time from the catalogue,
+# so the build (and runtime) reach local Supabase through host.docker.internal.
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: http://host.docker.internal:55321
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_STORAGE_URL: ${NEXT_PUBLIC_STORAGE_URL}
+      extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:3000:3000"]
+    env_file: .env.local
+    environment:
+      NEXT_PUBLIC_SUPABASE_URL: http://host.docker.internal:55321
+    extra_hosts: ["host.docker.internal:host-gateway"]

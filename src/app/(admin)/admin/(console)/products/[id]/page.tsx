@@ -1,0 +1,2 @@
+import { ProductEditor } from "@/components/admin/ProductEditor";
+export default async function EditProduct({ params }: { params: Promise<{ id: string }> }) { return <ProductEditor id={(await params).id} />; }

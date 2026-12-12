@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# keep template
+!.env.example
+
+# test artefacts
+/test-results/
+/playwright-report/
+/visual-out/
+
+# local DB dumps
+/backups/
+
+# Local Supabase runtime state
+supabase/.temp/
+supabase/.branches/
+
+# Legacy prototype files — not part of the production application
+/RICHCO_FINAL_PROTOTYPE_V23_SINGLE_FILE.html
+/index.html
+/prototype/
+/assets/

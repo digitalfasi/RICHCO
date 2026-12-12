@@ -1,0 +1,2 @@
+import { ArticleEditor } from "@/components/admin/ArticleEditor";
+export default async function EditArticle({ params }: { params: Promise<{ id: string }> }) { return <ArticleEditor id={(await params).id} />; }

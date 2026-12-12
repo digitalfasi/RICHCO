@@ -1,0 +1,10 @@
+create or replace function public.valid_sections(s jsonb) returns boolean
+language sql immutable set search_path = '' as $$
+  select s is null or (jsonb_typeof(s) = 'array' and not exists (
+    select 1 from jsonb_array_elements(s) e
+    where jsonb_typeof(e) <> 'object'
+       or coalesce(e ->> 'type', '') not in ('hero','benefits','product_rail','limited_edition','collection_tiles','editorial_promo','closing',
+          'page_hero','feature_split','card_grid','process','size_table','fit_notes','contact_form','account_panel',
+          'about_hero','about_intro','about_feature','about_banner','article_list','title_block')
+       or char_length(e::text) > 20000));
+$$;
